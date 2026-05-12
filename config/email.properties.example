@@ -1,0 +1,9 @@
+# Copier ce fichier vers email.properties et remplir les valeurs.
+# Les rappels rendez-vous (~24h avant) utilisent SMTP.
+
+smtp.host=smtp.gmail.com
+smtp.port=587
+smtp.username=votre_compte@gmail.com
+smtp.password=mot_de_passe_application
+smtp.starttls=true
+mail.from=votre_compte@gmail.com

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Launch JavaFX (Main)",
+      "request": "launch",
+      "mainClass": "Main",
+      "vmArgs": "-Djava.library.path=\"${workspaceFolder}/lib/javafx/bin\" --module-path \"${workspaceFolder}/lib/javafx\" --add-modules javafx.controls,javafx.fxml,javafx.graphics",
+      "preLaunchTask": "copy-fxml-to-bin"
+    }
+  ]
+}

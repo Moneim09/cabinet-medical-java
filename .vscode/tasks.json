@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "copy-fxml-to-bin",
+      "type": "shell",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "if not exist bin\\ui mkdir bin\\ui & xcopy /Y /Q src\\ui\\*.fxml bin\\ui\\ & xcopy /Y /Q src\\ui\\*.css bin\\ui\\"
+      ],
+      "windows": {
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

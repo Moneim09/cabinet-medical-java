@@ -1,0 +1,6 @@
+{
+  "java.project.sourcePaths": ["src"],
+  "java.project.outputPath": "bin",
+  "java.project.referencedLibraries": ["lib/**/*.jar", "lib/javafx/**/*.jar"],
+  "java.debug.settings.vmArgs": "-Djava.library.path=\"${workspaceFolder}/lib/javafx/bin\" --module-path \"${workspaceFolder}/lib/javafx\" --add-modules javafx.controls,javafx.fxml,javafx.graphics"
+}

@@ -1,0 +1,485 @@
+/* Cabinet médical — couleurs plus marquées + barre de navigation */
+
+.root {
+    -fx-font-family: "Segoe UI", "SF Pro Text", system-ui, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #e8eef5;
+}
+
+/* ----- Navbar principale (boutons centrés) ----- */
+.main-navbar {
+    -fx-background-color: linear-gradient(to right, #1e4976, #2563a8);
+    -fx-effect: dropshadow(gaussian, rgba(0, 40, 80, 0.35), 12, 0, 0, 3);
+}
+
+.navbar-center-cluster {
+    -fx-padding: 0 8 0 8;
+}
+
+.nav-separator {
+    -fx-padding: 4 6 4 6;
+    -fx-opacity: 0.55;
+}
+
+.button.nav-btn {
+    -fx-background-radius: 10;
+    -fx-padding: 10 18 10 18;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.nav-btn-home {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #0d9488;
+}
+
+.nav-btn-home:hover {
+    -fx-background-color: #14b8a6;
+}
+
+.nav-btn-patient {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #2563eb;
+}
+
+.nav-btn-patient:hover {
+    -fx-background-color: #3b82f6;
+}
+
+.nav-btn-rdv {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #059669;
+}
+
+.nav-btn-rdv:hover {
+    -fx-background-color: #10b981;
+}
+
+.nav-btn-rdv-jour {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #b45309;
+}
+
+.nav-btn-rdv-jour:hover {
+    -fx-background-color: #d97706;
+}
+
+.nav-btn-logout {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #c2410c;
+}
+
+.nav-btn-logout:hover {
+    -fx-background-color: #ea580c;
+}
+
+.button.table-toolbar-btn {
+    -fx-font-size: 12px;
+    -fx-padding: 7 14 7 14;
+}
+
+/* Base pour tous les boutons (les .nav-btn ont des règles plus spécifiques) */
+.button {
+    -fx-background-radius: 10;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+    -fx-font-weight: 600;
+}
+
+/* Masquer les onglets par défaut (navigation par la navbar) */
+.main-tab-pane > .tab-header-area {
+    -fx-max-height: 0;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+
+.main-tab-pane > .tab-header-area > * {
+    -fx-max-height: 0;
+}
+
+.tab-content-area {
+    -fx-background-color: #e8eef5;
+}
+
+/* ----- En-têtes Login / Register ----- */
+.header-bar {
+    -fx-background-color: linear-gradient(to right, #1e4976, #0d9488);
+    -fx-padding: 18 24 18 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 50, 90, 0.3), 10, 0, 0, 2);
+}
+
+.header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: rgba(255, 255, 255, 0.95);
+    -fx-font-size: 13px;
+}
+
+/* ----- Cartes & formulaires ----- */
+.form-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(30, 73, 118, 0.18), 14, 0, 0, 2);
+}
+
+.section-label {
+    -fx-text-fill: #1e4976;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 12 0;
+}
+
+.list-section-title {
+    -fx-text-fill: #1e4976;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+}
+
+.field-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.text-field {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: #ffffff;
+    -fx-border-width: 2;
+}
+
+.text-area {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-area:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: #ffffff;
+    -fx-border-width: 2;
+}
+
+.combo-box-base {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.combo-box-base:hover {
+    -fx-border-color: #64748b;
+}
+
+.date-picker {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: #cbd5e1;
+}
+
+.date-picker > .arrow-button:hover {
+    -fx-background-color: #94a3b8;
+}
+
+/* Champs RDV (Patient, Date, Heure, Statut) : même largeur que la colonne */
+.rdv-form-input {
+    -fx-max-width: infinity;
+    -fx-min-width: 0;
+}
+
+.date-picker.rdv-form-input > .text-field {
+    -fx-max-width: infinity;
+}
+
+.btn-primary {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #2563eb;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    -fx-text-fill: #1e293b;
+    -fx-background-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.btn-danger {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #dc2626;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.btn-ghost {
+    -fx-text-fill: #1e4976;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #64748b;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: #e0f2fe;
+}
+
+/* ----- Tableaux ----- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #1e4976, #2563a8);
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-view .table-cell {
+    -fx-padding: 10 8 10 8;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #eff6ff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #bfdbfe;
+    -fx-text-background-color: #0f172a;
+}
+
+.table-row-cell:hover:selected,
+.table-row-cell:hover {
+    -fx-background-color: #dbeafe;
+}
+
+.list-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(30, 73, 118, 0.15), 12, 0, 0, 2);
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: #94a3b8;
+    -fx-padding: 0 3 0 3;
+}
+
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 16;
+}
+
+.tab-pane {
+    -fx-background-color: #e8eef5;
+}
+
+.rdv-jour-subtitle {
+    -fx-text-fill: #334155;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+}
+
+/* ----- Accueil médecin (fond « santé » + cartes) ----- */
+.accueil-med-root {
+    -fx-background-color: transparent;
+}
+
+.accueil-med-backdrop {
+    -fx-background-color:
+        radial-gradient(center 12% 24%, radius 48%, rgba(45, 212, 191, 0.35) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(center 92% 14%, radius 40%, rgba(59, 130, 246, 0.28) 0%, rgba(255, 255, 255, 0) 55%),
+        radial-gradient(center 85% 88%, radius 44%, rgba(16, 185, 129, 0.22) 0%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(to bottom right, #9fd4ea, #c2e6f5, #ccfbf1, #dbeafe);
+}
+
+.accueil-med-glow {
+    -fx-background-color: radial-gradient(center 50% 35%, radius 75%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 58%);
+    -fx-opacity: 0.85;
+}
+
+.accueil-content-row {
+    -fx-max-width: infinity;
+    -fx-alignment: top-left;
+}
+
+.accueil-photo-card {
+    -fx-background-color: rgba(255, 255, 255, 0.96);
+    -fx-background-radius: 16;
+    -fx-border-color: #14b8a6;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(13, 148, 136, 0.22), 18, 0, 0, 4);
+}
+
+.accueil-profile-card {
+    -fx-background-color: rgba(255, 255, 255, 0.97);
+    -fx-background-radius: 16;
+    -fx-border-color: #2563eb;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.18), 20, 0, 0, 4);
+}
+
+.accueil-card-title {
+    -fx-text-fill: #155e75;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.accueil-profile-header {
+    -fx-padding: 0 0 4 0;
+}
+
+.accueil-badge {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: linear-gradient(to right, #0d9488, #2563eb);
+    -fx-background-radius: 20;
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.accueil-profile-sep {
+    -fx-padding: 8 0 12 0;
+    -fx-opacity: 0.35;
+}
+
+.accueil-profile-body {
+    -fx-padding: 4 0 0 0;
+}
+
+.accueil-name {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.accueil-info-block {
+    -fx-padding: 4 0 0 0;
+}
+
+.accueil-info-line {
+    -fx-font-size: 13px;
+}
+
+.accueil-line-spec {
+    -fx-text-fill: #0f766e;
+    -fx-font-weight: bold;
+}
+
+.accueil-line-tel {
+    -fx-text-fill: #1d4ed8;
+    -fx-font-weight: 600;
+}
+
+.accueil-line-mail {
+    -fx-text-fill: #1e40af;
+    -fx-font-weight: 600;
+}
+
+.accueil-line-loc {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 600;
+}
+
+.accueil-maps-link {
+    -fx-font-size: 13px;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-underline: true;
+}
+
+.accueil-maps-link:hover {
+    -fx-text-fill: #1d4ed8;
+}
+
+.accueil-section-subtitle {
+    -fx-text-fill: #155e75;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 0 0;
+}
+
+.accueil-loc-editor {
+    -fx-padding: 4 0 0 0;
+}
+
+.accueil-hint-box {
+    -fx-background-color: linear-gradient(to right, #ecfeff, #eff6ff);
+    -fx-background-radius: 12;
+    -fx-border-color: #7dd3fc;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 14 14 14 14;
+}
+
+.accueil-hint-title {
+    -fx-text-fill: #0369a1;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.accueil-hint-text {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+}
+
+.accueil-photo-frame {
+    -fx-background-color: linear-gradient(to bottom, #ecfdf5, #f0fdfa 40%, #ecfeff);
+    -fx-background-radius: 14;
+    -fx-border-color: #2dd4bf;
+    -fx-border-radius: 14;
+    -fx-border-width: 2;
+    -fx-padding: 4;
+}
+
+.accueil-photo-placeholder-icon {
+    -fx-font-size: 72px;
+    -fx-text-fill: rgba(13, 148, 136, 0.28);
+    -fx-font-family: "Segoe UI Symbol", "Segoe UI", sans-serif;
+}
+
+.accueil-photo-image {
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 8, 0, 0, 1);
+}
+
+.button.accueil-photo-btn {
+    -fx-max-width: 999;
+}

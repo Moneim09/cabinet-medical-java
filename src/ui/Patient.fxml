@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.PatientController"
+            stylesheets="@app.css">
+    <center>
+        <SplitPane dividerPositions="0.38" styleClass="main-split">
+            <VBox spacing="14" styleClass="form-card" minWidth="340">
+                <padding>
+                    <Insets bottom="16" left="16" right="16" top="16"/>
+                </padding>
+                <Label text="Fiche patient" styleClass="section-label"/>
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="96" prefWidth="110"/>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="160"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints/><RowConstraints/><RowConstraints/><RowConstraints/><RowConstraints/>
+                        <RowConstraints/><RowConstraints valignment="TOP"/>
+                    </rowConstraints>
+                    <Label text="Prénom" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfName" promptText="Ex. Ahmed" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Nom" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfSurname" promptText="Ex. Ben Ali" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Âge" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="tfAge" promptText="Ex. 32" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Téléphone" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="tfPhone" promptText="+216 …" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="E-mail" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextField fx:id="tfEmail" promptText="Pour rappels RDV" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="Adresse" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <TextField fx:id="tfAddress" promptText="Ville, rue…" styleClass="text-field"
+                               GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    <Label text="Maladie / suivi" styleClass="field-label" GridPane.columnIndex="0"
+                           GridPane.rowIndex="6"/>
+                    <TextArea fx:id="taMaladie" promptText="Description clinique, antécédents…" wrapText="true"
+                              prefRowCount="4" styleClass="text-area" GridPane.columnIndex="1"
+                              GridPane.rowIndex="6"/>
+                </GridPane>
+                <Region prefHeight="8"/>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Button mnemonicParsing="false" onAction="#handleAdd" text="Ajouter" styleClass="btn-primary"/>
+                    <Button mnemonicParsing="false" onAction="#handleUpdate" text="Modifier" styleClass="btn-secondary"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="12" styleClass="list-card" minWidth="400">
+                <padding>
+                    <Insets bottom="12" left="12" right="12" top="12"/>
+                </padding>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Liste des patients" styleClass="list-section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button mnemonicParsing="false" onAction="#handleDelete" text="Supprimer"
+                            styleClass="btn-danger table-toolbar-btn"/>
+                    <Button mnemonicParsing="false" onAction="#handleRefresh" text="Actualiser"
+                            styleClass="btn-ghost table-toolbar-btn"/>
+                </HBox>
+                <TableView fx:id="tablePatients" VBox.vgrow="ALWAYS" minHeight="200">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="48" text="ID"/>
+                        <TableColumn fx:id="colPrenom" prefWidth="100" text="Prénom"/>
+                        <TableColumn fx:id="colNom" prefWidth="100" text="Nom"/>
+                        <TableColumn fx:id="colAge" prefWidth="48" text="Âge"/>
+                        <TableColumn fx:id="colPhone" prefWidth="110" text="Tél."/>
+                        <TableColumn fx:id="colEmail" prefWidth="140" text="E-mail"/>
+                        <TableColumn fx:id="colMaladie" minWidth="100" prefWidth="180" text="Maladie"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>

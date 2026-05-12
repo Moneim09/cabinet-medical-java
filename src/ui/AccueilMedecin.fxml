@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.AccueilMedecinController" stylesheets="@app.css">
+    <center>
+        <StackPane styleClass="accueil-med-root">
+            <Region styleClass="accueil-med-backdrop" maxWidth="Infinity" maxHeight="Infinity" mouseTransparent="true"/>
+            <Region styleClass="accueil-med-glow" maxWidth="Infinity" maxHeight="Infinity" mouseTransparent="true"/>
+            <HBox spacing="28" alignment="TOP_LEFT" maxWidth="Infinity" styleClass="accueil-content-row"
+                   StackPane.alignment="TOP_LEFT">
+                <padding>
+                    <Insets bottom="28" left="28" right="28" top="28"/>
+                </padding>
+                <VBox spacing="14" alignment="TOP_CENTER" styleClass="accueil-photo-card" minWidth="260" prefWidth="300">
+                    <padding>
+                        <Insets bottom="18" left="18" right="18" top="18"/>
+                    </padding>
+                    <Label text="Photo du profil" styleClass="accueil-card-title"/>
+                    <StackPane styleClass="accueil-photo-frame" minHeight="212" minWidth="212" prefHeight="212" prefWidth="212">
+                        <Label fx:id="lblPhotoPlaceholder" text="&#x2695;" styleClass="accueil-photo-placeholder-icon"
+                               mouseTransparent="true"/>
+                        <ImageView fx:id="imgPhoto" fitWidth="200" fitHeight="200" preserveRatio="true" smooth="true"
+                                   styleClass="accueil-photo-image"/>
+                    </StackPane>
+                    <Button text="Changer la photo" onAction="#handleChangePhoto" styleClass="btn-primary accueil-photo-btn"/>
+                </VBox>
+                <VBox spacing="0" styleClass="accueil-profile-card" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="22" left="24" right="24" top="22"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="accueil-profile-header">
+                        <Label text="Profil médecin" styleClass="accueil-card-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Cabinet" styleClass="accueil-badge"/>
+                    </HBox>
+                    <Separator styleClass="accueil-profile-sep"/>
+                    <VBox spacing="16" styleClass="accueil-profile-body" maxWidth="Infinity">
+                        <Label fx:id="lblNomComplet" styleClass="accueil-name"/>
+                        <VBox spacing="10" styleClass="accueil-info-block" maxWidth="Infinity">
+                            <Label fx:id="lblSpecialite" styleClass="accueil-info-line accueil-line-spec"/>
+                            <Label fx:id="lblTelephone" styleClass="accueil-info-line accueil-line-tel"/>
+                            <Label fx:id="lblEmail" styleClass="accueil-info-line accueil-line-mail"/>
+                            <VBox spacing="4" maxWidth="Infinity">
+                                <Label fx:id="lblLocalisation" styleClass="accueil-info-line accueil-line-loc" wrapText="true"/>
+                                <Hyperlink fx:id="linkGoogleMaps" text="Ouvrir dans Google Maps" onAction="#handleOpenMaps"
+                                           styleClass="accueil-maps-link" wrapText="true" managed="false" visible="false"/>
+                            </VBox>
+                        </VBox>
+                        <VBox spacing="10" styleClass="accueil-loc-editor" maxWidth="Infinity">
+                            <Label text="Modifier la localisation" styleClass="accueil-section-subtitle"/>
+                            <TextField fx:id="tfLocalisation" promptText="Adresse du cabinet, ville…" styleClass="text-field"/>
+                            <TextField fx:id="tfMapsUrl" promptText="Lien Google Maps (Partager → copier le lien)" styleClass="text-field"/>
+                            <Button text="Enregistrer la localisation" onAction="#handleSaveLocalisation" styleClass="btn-secondary"/>
+                        </VBox>
+                        <VBox styleClass="accueil-hint-box" spacing="6" maxWidth="Infinity">
+                            <Label text="Rappels par e-mail" styleClass="accueil-hint-title"/>
+                            <Label text="Les rappels rendez-vous (~24h avant) nécessitent des adresses valides chez le patient et vous."
+                                   wrapText="true" maxWidth="Infinity" styleClass="accueil-hint-text"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </StackPane>
+    </center>
+</BorderPane>

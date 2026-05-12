@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.MainShellController" stylesheets="@app.css">
+    <top>
+        <HBox styleClass="main-navbar" alignment="CENTER" spacing="0">
+            <padding>
+                <Insets bottom="12" left="8" right="8" top="12"/>
+            </padding>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="12" styleClass="navbar-center-cluster">
+                <Button text="Accueil" onAction="#handleNavAccueil" styleClass="nav-btn nav-btn-home"/>
+                <Button text="Ajouter patient" onAction="#handleNavPatients" styleClass="nav-btn nav-btn-patient"/>
+                <Button text="Ajouter rendez-vous" onAction="#handleNavRdv" styleClass="nav-btn nav-btn-rdv"/>
+                <Button text="Rendez-vous du jour" onAction="#handleNavRdvJour" styleClass="nav-btn nav-btn-rdv-jour"/>
+                <Separator orientation="VERTICAL" styleClass="nav-separator"/>
+                <Button text="Déconnexion" onAction="#handleLogout" styleClass="nav-btn nav-btn-logout"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE"
+                 BorderPane.alignment="CENTER">
+            <tabs>
+                <Tab text="Accueil">
+                    <content>
+                        <fx:include source="AccueilMedecin.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Patients">
+                    <content>
+                        <fx:include source="Patient.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Rendez-vous">
+                    <content>
+                        <fx:include source="DashboardRendezVous.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Rendez-vous du jour">
+                    <content>
+                        <fx:include source="RendezVousJour.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
